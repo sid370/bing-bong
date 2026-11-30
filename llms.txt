@@ -1,0 +1,37 @@
+# bing bong
+
+> A browser physics puzzle by Siddhant Tiwary. Aim a finite paddle to bounce a ball into a target, using angle controls or a line equation.
+
+- Live game: https://siddhanttiwary.xyz/bing-bong/
+- Repository: https://github.com/sid370/bing-bong
+- Setup, controls, validation, and production integration: README.md
+- Contributor preferences and source map: AGENTS.md
+
+## Project facts
+
+- Stack: Astro 7.4.13, JavaScript modules, SVG, CSS; Node 24.14.1 and Bun 1.3.14.
+- All difficulty levels use the same 800×480 board.
+- Easy has a stationary target. Medium has a moving target. Hard adds 20 seconds to aim each shot; the timer freezes during flight.
+- Angle controls: A/D or Left/Right rotates; W/S or Up/Down moves vertically; Shift gives smaller adjustments.
+- Equation controls accept y = mx + c or x = k, with signed decimals and simple fractions. Input is parsed, never evaluated as code.
+- Game motion and timing pause on tab/window blur until explicit Resume.
+- Game telemetry stays in bounded page memory. The standalone preview has no analytics, accounts, or backend.
+- The public personal website embeds the reusable component from a pinned Git submodule and owns its production page metadata, analytics, and deployment.
+
+## Module entry points
+
+- src/components/Game.astro — reusable UI, homeUrl prop, CSS/controller imports.
+- src/pages/index.astro — standalone noindex preview, canonical public game URL.
+- src/game/engine.mjs — deterministic generation, physics, motion, and aiming timer.
+- src/game/equations.mjs — scalar parsing, coordinate transforms, line clipping.
+- src/game/controller.mjs — browser input, rendering, pause/resume, challenge links.
+- src/game/telemetry.mjs — memory-only events and optional local JSON export.
+- tests/bounce.test.mjs and tests/equations.test.mjs — automated regression tests.
+
+## Local commands
+
+- bun install --frozen-lockfile
+- bun run dev — http://127.0.0.1:4176/
+- bun run check
+- bun run test
+- bun run build

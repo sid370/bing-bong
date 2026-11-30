@@ -1,0 +1,22 @@
+---
+import Game from '../components/Game.astro';
+
+const title = 'bing bong · Siddhant Tiwary';
+const description = 'Turn and move a paddle to bounce the ball into the target. Play with angles or equations across three difficulty levels.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <link rel="canonical" href="https://siddhanttiwary.xyz/bing-bong/" />
+    <link rel="icon" type="image/svg+xml" href="https://siddhanttiwary.xyz/assets/orbit.svg" />
+    <title>{title}</title>
+  </head>
+  <body data-mode="angle" data-difficulty="easy" data-analytics="off">
+    <Game />
+  </body>
+</html>
