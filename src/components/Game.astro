@@ -33,7 +33,7 @@ const experimentsUrl = `${homeUrl.split('#')[0]}#projects`;
 <div class="game-meta"><span class="board-tip">Drag the paddle to turn</span><div class="shot-meta"><span id="aim-timer" class="aim-timer" role="timer" aria-live="off" aria-label="Time to take a shot" hidden>Aim <span id="aim-time">20s</span><span id="aim-clock-state"></span></span><span id="shots-label">3 shots left</span><ol class="shots" aria-hidden="true"><li>1</li><li>2</li><li>3</li></ol></div></div>
 <div class="play-area">      <div class="board-wrap">
         <svg id="board" viewBox="0 0 800 480" role="group" tabindex="0" aria-label="Game board. Use A/D or Left/Right to turn, W/S or Up/Down to move, and Space or Enter to shoot." aria-describedby="instructions keyboard-help">
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c8d2e4"/></pattern></defs>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="grid-dot" cx="1" cy="1" r="1"/></pattern></defs>
           <rect id="grid-background" width="800" height="480" fill="url(#grid)"/>
           <g id="coordinate-grid" pointer-events="none" aria-hidden="true"></g>
           <path id="equation-line" class="equation-line" d="" pointer-events="none" aria-hidden="true"/>
