@@ -11,7 +11,15 @@ const description = 'Turn and move a paddle to bounce the ball into the target. 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f8f9fc" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)" />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        const preview = new URLSearchParams(location.search).get('theme-preview');
+        if (preview === 'light' || preview === 'dark') document.documentElement.style.colorScheme = preview;
+      </script>
+    )}
     <link rel="canonical" href="https://siddhanttiwary.xyz/bing-bong/" />
     <link rel="icon" type="image/svg+xml" href="https://siddhanttiwary.xyz/assets/orbit.svg" />
     <title>{title}</title>

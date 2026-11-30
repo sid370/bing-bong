@@ -149,7 +149,7 @@ function element(tag, text, style) {
 function mountPanel() {
   const main = document.querySelector('main');
   if (!main || panel) return;
-  panel = element('section', '', { margin: '2rem 0', padding: '1.25rem', border: '1px solid #b5c3db', borderRadius: '8px', background: '#fff', color: '#17283e' });
+  panel = element('section', '', { margin: '2rem 0', padding: '1.25rem', border: '1px solid var(--line)', borderRadius: '8px', background: 'var(--surface)', color: 'var(--ink)' });
   panel.id = 'telemetry-debug';
   panel.setAttribute('aria-labelledby', 'telemetry-debug-title');
   const heading = element('h2', 'Game session data', { fontFamily: 'inherit', fontSize: '1.2rem', margin: '0 0 .75rem' });
@@ -157,7 +157,7 @@ function mountPanel() {
   const description = element('p', 'Game events stay in memory and clear on reload. These events are not sent anywhere; site traffic is measured separately.', { fontSize: '1rem', lineHeight: '1.5' });
   const timing = element('p', 'Visible time is time in a visible tab. Active time is an estimate of visible time within 30 seconds of an interaction, not a measure of attention. Timers update when an event is recorded.', { fontSize: '.9rem', lineHeight: '1.5' });
   const actions = element('div', '', { display: 'flex', flexWrap: 'wrap', gap: '.75rem', margin: '1rem 0' });
-  const buttonStyle = { font: 'inherit', color: '#17283e', background: '#eef2ff', border: '1px solid #899bbd', borderRadius: '5px', padding: '.6rem .9rem', cursor: 'pointer' };
+  const buttonStyle = { font: 'inherit', color: 'var(--ink)', border: '1px solid var(--control-line)', borderRadius: '5px', padding: '.6rem .9rem', cursor: 'pointer' };
   const exportButton = element('button', 'Export JSON', buttonStyle);
   exportButton.type = 'button';
   exportButton.addEventListener('click', () => {
@@ -181,7 +181,7 @@ function mountPanel() {
   });
   actions.append(exportButton, clearButton);
   status = element('p', '', { fontSize: '.9rem' });
-  output = element('pre', '', { maxHeight: '24rem', overflow: 'auto', padding: '1rem', background: '#f3f5fa', borderRadius: '4px', fontSize: '.8rem', lineHeight: '1.5', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' });
+  output = element('pre', '', { maxHeight: '24rem', overflow: 'auto', padding: '1rem', background: 'var(--debug-surface)', borderRadius: '4px', fontSize: '.8rem', lineHeight: '1.5', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' });
   output.tabIndex = 0;
   output.setAttribute('aria-label', 'Recorded local session events as JSON');
   panel.append(heading, description, timing, actions, status, output);

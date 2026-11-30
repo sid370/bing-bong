@@ -69,7 +69,7 @@ function previewEquation() {
     $('#equation-coordinates').textContent = 'The paddle stays at its last applied position.';
     $('#equation-line').setAttribute('d', '');
   }
-  $('#equation-line').style.opacity = equationDirty ? '.45' : '1';
+  $('#equation-line').classList.toggle('is-draft', equationDirty);
 }
 
 function seedEquation() {
@@ -147,7 +147,6 @@ function sync() {
   board.setAttribute('viewBox', `0 0 ${world.width} ${world.height}`);
   $('#grid-background').setAttribute('width', world.width);
   $('#grid-background').setAttribute('height', world.height);
-  $('#grid-background').setAttribute('fill', equation ? '#fafcff' : 'url(#grid)');
   $('#equation-form').hidden = !equation;
   for (const field of document.querySelectorAll('#equation-form input, #equation-form select')) field.disabled = !ready;
   $('#equation-apply').disabled = !ready || !equationDirty || !equationDraft?.ok;
