@@ -62,6 +62,8 @@ import Game from '../../external/bing-bong/src/components/Game.astro';
 
 `homeUrl` defaults to `https://siddhanttiwary.xyz/`; the Experiments link adds `#projects`. Render one game per page: its controller uses document-level selectors and body attributes, and its CSS establishes the full-page theme. The host should not wrap the component in another `main`, since the component provides the main landmark, header, and footer. The component uses no iframe and requires no separate game server when embedded.
 
+The optional `header-actions` named slot places host-owned controls after the Experiments link, aligned in a row. For example: `<Game homeUrl="/"><ThemeToggle slot="header-actions" /></Game>`. The host supplies and imports that component; omitting the slot keeps the standalone header's existing appearance.
+
 The initial extraction preserves all six gameplay/style files byte-for-byte. Tests differ only in their import paths. Future gameplay changes belong here; the personal site's submodule revision controls which version it publishes.
 
 The source was extracted from the personal website at commit `f3f8d1abe56e63d8586d4f7f29beb6926dbd97ab`. This standalone preview is independent of the original local sandbox.

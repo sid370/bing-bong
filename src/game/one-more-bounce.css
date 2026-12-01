@@ -110,6 +110,7 @@ button:disabled, input:disabled, select:disabled { cursor: default; }
 .skip-link:focus { top: 12px; }
 .topbar, main, footer { width: min(var(--game-max-width), calc(100% - 64px)); margin-inline: auto; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 23px; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
 .home-link { font-weight: 600; text-decoration: none; }
 .home-link:hover { text-decoration: underline; }
 .prototype-label { color: var(--muted); font-family: var(--serif); font-style: italic; }
