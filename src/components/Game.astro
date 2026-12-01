@@ -9,7 +9,13 @@ const { homeUrl = 'https://siddhanttiwary.xyz/' } = Astro.props;
 const experimentsUrl = `${homeUrl.split('#')[0]}#projects`;
 ---
 <a class="skip-link" href="#main">Skip to the game</a>
-<header class="topbar"><a class="home-link" href={homeUrl}>Siddhant Tiwary</a><a class="experiments-link" href={experimentsUrl}>Experiments</a></header>
+<header class="topbar">
+  <a class="home-link" href={homeUrl}>Siddhant Tiwary</a>
+  <div class="header-actions">
+    <a class="experiments-link" href={experimentsUrl}>Experiments</a>
+    <slot name="header-actions" />
+  </div>
+</header>
 <main id="main">
 <div class="intro"><h1>bing <em>bong</em><span aria-hidden="true">.</span></h1><p class="how-to" id="instructions">Turn the paddle to bounce the ball into the target.</p></div>
 <section class="game" aria-label="bing bong game">
